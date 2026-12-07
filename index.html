@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6f0; --paper:#fffdf9; --ink:#3b2f2f; --soft:#8a7470;
+    --rose:#c9677a; --rose-l:#f3dde1; --line:#eadfd6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+  .hand{font-family:Caveat,cursive}
+  section{padding:96px 24px;max-width:1150px;margin:0 auto}
+  .eyebrow{font-family:Caveat,cursive;color:var(--rose);font-size:1.7rem;display:block;margin-bottom:4px}
+  h2{font-size:clamp(2.2rem,5vw,3.3rem);margin-bottom:12px}
+  .sub{color:var(--soft);max-width:560px}
+  .center{text-align:center}.center .sub{margin:0 auto}
+
+  /* gate */
+  #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+  #gate[hidden]{display:none}
+  #gate form{text-align:center;max-width:360px;width:100%}
+  #gate h1{font-size:2.6rem;margin:8px 0 18px}
+  #gate input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--paper);text-align:center}
+  #gate button{margin-top:12px}
+  #gate .hint{color:var(--soft);font-size:.9rem;margin-top:12px}
+  #gate.shake form{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+  .btn{background:var(--rose);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:500 .95rem Inter,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);background:#b5566a}
+
+  /* hero */
+  header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;position:relative}
+  header .names{font-size:clamp(3rem,10vw,7rem);font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1}
+  header .names em{font-family:Caveat,cursive;font-style:normal;color:var(--rose);font-size:.7em;padding:0 .15em}
+  header p.head{font-size:1.15rem;color:var(--soft);margin:18px 0 40px;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:1.5rem}
+  .counter{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .counter div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:96px}
+  .counter b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+  .counter span{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
+  .counter-label{margin-top:14px;color:var(--soft);font-size:.9rem}
+  .scroll{position:absolute;bottom:28px;color:var(--soft);font-size:1.4rem;animation:bob 2s infinite;text-decoration:none}
+  @keyframes bob{50%{transform:translateY(6px)}}
+  .heart-float{position:fixed;pointer-events:none;z-index:0;color:var(--rose);opacity:.12;animation:float linear forwards}
+  @keyframes float{to{transform:translateY(-110vh) rotate(30deg)}}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,246,240,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px;flex-wrap:wrap}
+  nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:6px 14px;border-radius:999px}
+  nav a:hover{background:var(--rose-l)}
+
+  /* gallery */
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:28px 0 40px}
+  .filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 16px;font:inherit;font-size:.88rem;cursor:pointer;text-transform:capitalize;color:var(--ink)}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{columns:4 220px;column-gap:26px}
+  .polaroid{break-inside:avoid;background:#fff;padding:12px 12px 14px;margin-bottom:28px;box-shadow:0 6px 20px rgba(60,40,30,.10);cursor:zoom-in;transition:transform .3s,box-shadow .3s;display:block}
+  .polaroid:hover{transform:rotate(0) scale(1.03)!important;box-shadow:0 14px 34px rgba(60,40,30,.18);z-index:2;position:relative}
+  .polaroid img,.polaroid .ph{width:100%;display:block;background:var(--rose-l)}
+  .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:Caveat,cursive;font-size:1.3rem;text-align:center;padding:12px;background:linear-gradient(135deg,#f6e3e3,#efe3d3)}
+  .polaroid .cap{font-family:Caveat,cursive;font-size:1.3rem;line-height:1.15;margin-top:10px}
+  .polaroid .dt{font-size:.75rem;color:var(--soft);margin-top:2px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;background:rgba(30,20,20,.92);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  #lb.open{display:flex}
+  #lb img,#lb .ph{max-width:min(92vw,1000px);max-height:76vh;object-fit:contain;border-radius:4px}
+  #lb .ph{width:min(70vw,420px)}
+  #lb .cap{color:#fff;font-family:Caveat,cursive;font-size:1.8rem;margin-top:16px;text-align:center}
+  #lb .dt{color:#cdb;font-size:.85rem}
+  #lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:16px;opacity:.75}
+  #lb button:hover{opacity:1}
+  #lb .x{top:6px;right:10px}#lb .prev{left:4px;top:50%;transform:translateY(-50%)}#lb .next{right:4px;top:50%;transform:translateY(-50%)}
+
+  /* timeline */
+  .tl{position:relative;max-width:760px;margin:50px auto 0}
+  .tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-50%)}
+  .tl-item{position:relative;width:50%;padding:0 40px 50px}
+  .tl-item:nth-child(odd){left:0;text-align:right}
+  .tl-item:nth-child(even){left:50%}
+  .tl-item::after{content:"♥";position:absolute;top:2px;color:var(--rose);background:var(--bg);font-size:1.1rem;line-height:1}
+  .tl-item:nth-child(odd)::after{right:-8px}.tl-item:nth-child(even)::after{left:-8px}
+  .tl-item .d{font-family:Caveat,cursive;color:var(--rose);font-size:1.4rem}
+  .tl-item h3{font-size:1.7rem;margin:2px 0 6px}
+  .tl-item p{color:var(--soft)}
+  @media(max-width:640px){
+    .tl::before{left:8px}.tl-item,.tl-item:nth-child(even){width:100%;left:0;text-align:left;padding:0 0 40px 36px}
+    .tl-item::after,.tl-item:nth-child(odd)::after{left:0;right:auto}
+  }
+
+  /* reasons */
+  .reason-card{max-width:620px;margin:40px auto 24px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:50px 30px;min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .reason-card .n{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .reason-card .t{font-family:"Cormorant Garamond",serif;font-size:clamp(1.6rem,4vw,2.3rem);font-style:italic;margin-top:10px;transition:opacity .3s}
+
+  /* letters */
+  .envelopes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:44px}
+  .env{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 22px;cursor:pointer;text-align:center;transition:transform .25s}
+  .env:hover{transform:translateY(-4px)}
+  .env .ic{font-size:2.2rem}
+  .env h3{font-family:Caveat,cursive;font-size:1.6rem;font-weight:500;margin-top:8px}
+  .env p{display:none;text-align:left;margin-top:14px;color:var(--soft);white-space:pre-line}
+  .env.open p{display:block}
+  .env.open .ic::after{content:""}
+
+  /* final letter */
+  .letter{max-width:680px;margin:40px auto 0;background:var(--paper);padding:56px 48px;border-radius:6px;box-shadow:0 10px 40px rgba(60,40,30,.08);background-image:repeating-linear-gradient(transparent 0 35px,#f1e6dc 35px 36px);font-family:Caveat,cursive;font-size:1.6rem;line-height:36px}
+  .letter p{margin-bottom:36px}
+  .letter .sig{text-align:right;color:var(--rose);margin:0}
+  @media(max-width:600px){.letter{padding:40px 24px;font-size:1.4rem}}
+
+  footer{text-align:center;padding:40px 20px 60px;color:var(--soft);font-family:Caveat,cursive;font-size:1.4rem}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div id="gate" hidden>
+  <form>
+    <span class="eyebrow">hi you ♥</span>
+    <h1>Only for you</h1>
+    <input id="pw" type="password" placeholder="password" autocomplete="off">
+    <button class="btn" type="submit">Come in</button>
+    <p class="hint" id="hint"></p>
+  </form>
+</div>
+
+<header>
+  <div class="names"><span id="n1"></span><em>&amp;</em><span id="n2"></span></div>
+  <p class="head" id="headline"></p>
+  <div class="counter">
+    <div><b id="cy">0</b><span>years</span></div>
+    <div><b id="cd">0</b><span>days</span></div>
+    <div><b id="ch">0</b><span>hours</span></div>
+    <div><b id="cm">0</b><span>minutes</span></div>
+    <div><b id="cs">0</b><span>seconds</span></div>
+  </div>
+  <p class="counter-label" id="since"></p>
+  <a class="scroll" href="#photos">↓</a>
+</header>
+
+<nav>
+  <a href="#photos">Photos</a><a href="#story">Our story</a><a href="#reasons">Reasons</a><a href="#letters">Open when…</a><a href="#letter">For you</a>
+</nav>
+
+<section id="photos" class="center">
+  <span class="eyebrow">our camera roll</span>
+  <h2>Us, collected</h2>
+  <p class="sub">Click any photo to see it bigger. Use the arrow keys to flip through.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid" style="text-align:left"></div>
+</section>
+
+<section id="story" class="center">
+  <span class="eyebrow">how it happened</span>
+  <h2>Our story</h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="reasons" class="center reveal">
+  <span class="eyebrow">a short list (it's not short)</span>
+  <h2>Reasons I love you</h2>
+  <div class="reason-card"><div class="n" id="rn"></div><div class="t" id="rt">Press the button ↓</div></div>
+  <button class="btn" id="rb">Tell me another</button>
+</section>
+
+<section id="letters" class="center">
+  <span class="eyebrow">for later</span>
+  <h2>Open when…</h2>
+  <p class="sub">Little notes for whenever you need them. Tap one to open it.</p>
+  <div class="envelopes" id="env"></div>
+</section>
+
+<section id="letter" class="center reveal">
+  <span class="eyebrow">the important part</span>
+  <h2>For you</h2>
+  <div class="letter" id="fl" style="text-align:left"></div>
+</section>
+
+<footer>made with love, just for you ♥</footer>
+
+<div id="lb">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <div id="lbmedia"></div>
+  <div class="cap" id="lbcap"></div>
+  <div class="dt" id="lbdt"></div>
+  <button class="next" aria-label="Next">›</button>
+</div>
+
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- password gate ---------- */
+if (SITE.password && sessionStorage.getItem("in") !== "1") {
+  const g = $("#gate"); g.hidden = false; document.body.style.overflow = "hidden";
+  $("#hint").textContent = SITE.passwordHint ? "hint: " + SITE.passwordHint : "";
+  g.querySelector("form").onsubmit = e => {
+    e.preventDefault();
+    if ($("#pw").value.trim().toLowerCase() === SITE.password.toLowerCase()) {
+      sessionStorage.setItem("in", "1"); g.remove(); document.body.style.overflow = "";
+    } else { g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); }
+  };
+}
+
+/* ---------- hero ---------- */
+$("#n1").textContent = SITE.you; $("#n2").textContent = SITE.her;
+$("#headline").textContent = SITE.headline;
+document.title = SITE.you + " & " + SITE.her;
+const start = new Date(SITE.startDate + "T00:00:00");
+$("#since").textContent = "together since " + start.toLocaleDateString(undefined, {day:"numeric", month:"long", year:"numeric"});
+function tick() {
+  const now = new Date();
+  let y = now.getFullYear() - start.getFullYear();
+  const anniv = new Date(start); anniv.setFullYear(start.getFullYear() + y);
+  if (anniv > now) { y--; anniv.setFullYear(start.getFullYear() + y); }
+  let ms = now - anniv;
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1000);
+  $("#cy").textContent = y; $("#cd").textContent = d; $("#ch").textContent = h;
+  $("#cm").textContent = m; $("#cs").textContent = s;
+}
+tick(); setInterval(tick, 1000);
+
+/* floating hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart-float"; h.textContent = "♥";
+  h.style.left = Math.random() * 100 + "vw"; h.style.top = "100vh";
+  h.style.fontSize = 12 + Math.random() * 22 + "px";
+  h.style.animationDuration = 10 + Math.random() * 10 + "s";
+  document.body.appendChild(h); setTimeout(() => h.remove(), 21000);
+}, 1400);
+
+/* ---------- gallery ---------- */
+const photos = SITE.photos;
+let shown = photos.map((_, i) => i), cur = 0;
+const media = (p, i) =>
+  `<img src="photos/${esc(p.file)}" alt="${esc(p.caption)}" loading="lazy"
+     onerror="this.outerHTML='<div class=&quot;ph&quot;>add photos/${esc(p.file)}</div>'">`;
+
+function renderGrid(tag) {
+  shown = photos.map((p, i) => i).filter(i => tag === "all" || photos[i].tag === tag);
+  $("#grid").innerHTML = shown.map((i, k) => {
+    const p = photos[i], r = ((i * 37) % 7 - 3) * 0.8;
+    return `<div class="polaroid" style="transform:rotate(${r}deg)" data-k="${k}">
+      ${media(p, i)}<div class="cap">${esc(p.caption)}</div><div class="dt">${esc(p.date || "")}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".polaroid").forEach(el => el.onclick = () => openLb(+el.dataset.k));
+}
+const tags = ["all", ...new Set(photos.map(p => p.tag).filter(Boolean))];
+$("#filters").innerHTML = tags.map(t => `<button data-t="${esc(t)}" class="${t === "all" ? "on" : ""}">${esc(t)}</button>`).join("");
+$("#filters").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+  renderGrid(b.dataset.t);
+};
+renderGrid("all");
+
+function openLb(k) {
+  cur = (k + shown.length) % shown.length;
+  const p = photos[shown[cur]];
+  $("#lbmedia").innerHTML = media(p);
+  $("#lbcap").textContent = p.caption; $("#lbdt").textContent = p.date || "";
+  $("#lb").classList.add("open");
+}
+const closeLb = () => $("#lb").classList.remove("open");
+$("#lb .x").onclick = closeLb;
+$("#lb .prev").onclick = () => openLb(cur - 1);
+$("#lb .next").onclick = () => openLb(cur + 1);
+$("#lb").onclick = e => { if (e.target.id === "lb") closeLb(); };
+document.addEventListener("keydown", e => {
+  if (!$("#lb").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") openLb(cur - 1);
+  if (e.key === "ArrowRight") openLb(cur + 1);
+});
+let tx = 0;
+$("#lb").addEventListener("touchstart", e => tx = e.touches[0].clientX);
+$("#lb").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) openLb(cur + (dx < 0 ? 1 : -1));
+});
+
+/* ---------- timeline ---------- */
+$("#tl").innerHTML = SITE.timeline.map(t =>
+  `<div class="tl-item reveal"><div class="d">${esc(t.date)}</div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div>`).join("");
+
+/* ---------- reasons ---------- */
+let order = [], ri = 0;
+$("#rb").onclick = () => {
+  if (ri >= order.length) { order = SITE.reasons.map((_, i) => i).sort(() => Math.random() - .5); ri = 0; }
+  const t = $("#rt"); t.style.opacity = 0;
+  setTimeout(() => {
+    t.textContent = SITE.reasons[order[ri]];
+    $("#rn").textContent = "reason #" + (order[ri] + 1);
+    t.style.opacity = 1; ri++;
+  }, 250);
+};
+
+/* ---------- letters ---------- */
+$("#env").innerHTML = SITE.letters.map(l =>
+  `<div class="env"><div class="ic">✉️</div><h3>${esc(l.title)}</h3><p>${esc(l.text)}</p></div>`).join("");
+document.querySelectorAll(".env").forEach(el => el.onclick = () => {
+  el.classList.toggle("open");
+  el.querySelector(".ic").textContent = el.classList.contains("open") ? "💌" : "✉️";
+});
+
+/* ---------- final letter ---------- */
+$("#fl").innerHTML = SITE.finalLetter.trim().split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")
+  + `<p class="sig">${esc(SITE.signature)}<br>${esc(SITE.you)}</p>`;
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
